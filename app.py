@@ -281,6 +281,49 @@ if jalankan:
         "fungsi pada rekursif."
     )
 
+    # ---- Kasus terbaik vs terburuk ----
+    st.subheader("🎯 Kasus Terbaik vs Terburuk")
+
+    kasus = [
+        ("Terbaik (elemen tengah)", arr[(len(arr) - 1) // 2]),
+        ("Terburuk (elemen terakhir)", arr[-1]),
+    ]
+    baris_kasus = []
+
+    for nama, cari in kasus:
+        log_k = []
+        idx_k = binary_search_iteratif(arr, cari, log_k)
+
+        baris_kasus.append({
+            "Kasus": nama,
+            "Order_ID": cari,
+            "Indeks": idx_k,
+            "Langkah": len(log_k),
+            f"Iteratif ({ulang}x, ms)": ukur_waktu(
+                lambda a=arr, c=cari: binary_search_iteratif(a, c),
+                ulang
+            ),
+            f"Rekursif ({ulang}x, ms)": ukur_waktu(
+                lambda a=arr, c=cari: binary_search_rekursif(
+                    a, c, 0, len(a) - 1
+                ),
+                ulang
+            ),
+        })
+
+    st.dataframe(
+        pd.DataFrame(baris_kasus),
+        hide_index=True,
+        use_container_width=True
+    )
+
+    st.caption(
+        f"Untuk n = {n:,}, langkah terburuk menurut teori adalah "
+        f"⌊log₂ n⌋ + 1 = {n.bit_length()}. "
+        f"Pada pengujian terburuk di atas, langkahnya "
+        f"{baris_kasus[1]['Langkah']}."
+    )
+
     # ---- Grafik waktu terhadap n ----
     st.subheader("📈 Waktu vs Ukuran Data")
 
