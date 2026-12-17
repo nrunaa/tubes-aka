@@ -97,8 +97,15 @@ def ukur_waktu(fungsi, ulang):
 # 4. CALLBACK ACAK ORDER ID
 # =============================================================
 def acak_order_id():
-    if order_ids:
-        st.session_state["target"] = random.choice(order_ids)
+    # Acak hanya dari n data pertama, supaya target pasti ada di data uji
+    n_sekarang = st.session_state["n"]
+    st.session_state["target"] = random.choice(order_ids[:n_sekarang])
+
+
+def target_terburuk():
+    # Elemen terakhir pada n data pertama = kasus terburuk binary search
+    n_sekarang = st.session_state["n"]
+    st.session_state["target"] = order_ids[n_sekarang - 1]
 
 
 # =============================================================
@@ -109,7 +116,10 @@ st.subheader("🔍 Cari Pesanan")
 if "target" not in st.session_state:
     st.session_state["target"] = order_ids[0] if order_ids else ""
 
-c1, c2, c3, c4 = st.columns([3, 1, 1, 1])
+if "n" not in st.session_state:
+    st.session_state["n"] = len(order_ids)
+
+c1, c2, c3, c4, c5 = st.columns([3, 1, 1, 1.2, 1.2])
 
 with c1:
     target = st.text_input(
@@ -127,13 +137,27 @@ with c2:
     )
 
 with c3:
-    n = st.selectbox(
-        "Ukuran data (n)",
-        [1000, 5000, 10000, 20000, len(order_ids)],
-        index=4
+    st.write("")
+    st.write("")
+    st.button(
+        "🔚 Terburuk",
+        use_container_width=True,
+        on_click=target_terburuk,
+        help="Isi Order_ID dengan elemen terakhir dari n data pertama "
+             "(kasus terburuk)"
     )
 
 with c4:
+    n = st.number_input(
+        "Ukuran data (n)",
+        min_value=1,
+        max_value=len(order_ids),
+        step=1000,
+        key="n",
+        help=f"Isi bebas, 1 sampai {len(order_ids):,}"
+    )
+
+with c5:
     ulang = st.number_input(
         "Pengulangan",
         100,
@@ -260,7 +284,7 @@ if jalankan:
     # ---- Grafik waktu terhadap n ----
     st.subheader("📈 Waktu vs Ukuran Data")
 
-    ukuran = [1000, 5000, 10000, 20000, len(order_ids)]
+    ukuran = sorted({1000, 5000, 10000, 20000, len(order_ids), n})
     baris = []
 
     for u in ukuran:
