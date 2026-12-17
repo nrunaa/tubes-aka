@@ -12,6 +12,7 @@ Demo: https://logistic-search.streamlit.app/
 - Detail pesanan yang ditemukan, ditampilkan sebagai tabel.
 - Tabel langkah pencarian (`low`, `mid`, `high`, `arr[mid]`) untuk kedua algoritma.
 - Waktu total untuk semua pengulangan, jumlah langkah, dan kesimpulan metode yang lebih cepat.
+- Tabel kasus terbaik (elemen tengah, 1 langkah) dan kasus terburuk (elemen terakhir) untuk n yang dipilih, lengkap dengan jumlah langkah, waktu kedua algoritma, dan batas langkah menurut teori (⌊log₂ n⌋ + 1).
 - Grafik dan tabel waktu terhadap ukuran data pada n = 1.000, 5.000, 10.000, 20.000, 43.739, ditambah n yang Anda isi. Target yang dicari adalah elemen terakhir pada tiap ukuran (kasus terburuk).
 
 ## Cara kerja algoritma
